@@ -235,7 +235,7 @@ code{background:#eef3f2;border-radius:6px;padding:1px 6px;font-size:.92em}
 <div id="modal"></div>
 <script>
 'use strict';
-const APP_VERSION = 'v1.1';
+const APP_VERSION = 'v1.2';
 const DB_NAME = 'arthroplasty-prems-survey', STORE = 'responses', LS_KEY = 'arthroplasty-prems-survey-responses';
 
 /* ======================= Survey definitions ======================= */
@@ -301,11 +301,11 @@ const CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
 
 const CONSENT_ITEMS = [
   ['本アンケートの内容は、医療の質向上のほか、', '臨床研究（学会発表・論文作成など）に使用することがあります', '。'],
-  ['術後の経過を正確に照合するため', '病院IDを使用しますので、本アンケートは匿名（無記名）ではありません', '。'],
+  ['術後の経過を正確に照合するため', '病院IDを使用します', '。'],
   ['ただし、回答データは', 'この院内タブレット端末内にのみ保存され、外部へ送信されることはありません', '。また、学会発表や論文等で公表する際は、個人が特定されない形に統計処理して取り扱います。'],
   ['回答は自由意思であり、ご回答いただけなくても今後の診療に不利益が生じることは一切ありません。'],
 ];
-const CONSENT_CHECK = '上記の内容（臨床研究への使用および病院IDの使用）を理解し、回答に同意します';
+const CONSENT_CHECK = '上記の内容を理解し、回答に同意します';
 
 /* ======================= Storage: IndexedDB with localStorage fallback ======================= */
 let dbPromise = null, useLS = false;
@@ -510,7 +510,7 @@ function renderHome(){
         h('span', {class:'d'}, '手術の結果や日常生活についての満足度'),
         h('span', {class:'go'}, 'はじめる ▶'))),
     h('div', {class:'card', style:'font-size:17px'},
-      h('div', null, h('strong', null, 'ご協力のお願い：'), 'このアンケートは、医療の質向上および臨床研究（学会発表・論文作成など）に使用することがあります。経過の照合のため病院IDを使用しますので、匿名（無記名）ではありません。'),
+      h('div', null, h('strong', null, 'ご協力のお願い：'), 'このアンケートは、医療の質向上および臨床研究（学会発表・論文作成など）に使用することがあります。経過の照合のため病院IDを使用します。'),
       h('div', {class:'muted', style:'margin-top:4px'}, '回答はこの端末の中だけに保存され、外部へ送信されることはありません。回答は自由意思です。')),
     h('div', {class:'center muted small'}, APP_VERSION)
   ));
